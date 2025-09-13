@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Livecoded - Professional Coding Education Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    
+    :root {
+      --primary: #2563eb;
+      --secondary: #7c3aed;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --text: #1f2937;
+      --text-light: #6b7280;
+      --bg: #f8fafc;
+    }
+    
+    .gradient-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); }
+    .gradient-secondary { background: linear-gradient(135deg, var(--accent) 0%, #f97316 100%); }
+    .gradient-success { background: linear-gradient(135deg, var(--success) 0%, #059669 100%); }
+    
+    .typing { overflow: hidden; border-right: 2px solid var(--primary); white-space: nowrap; animation: typing 3s steps(40, end), blink 0.75s step-end infinite; }
+    @keyframes typing { from { width: 0; } to { width: 100%; } }
+    @keyframes blink { from, to { border-color: transparent; } 50% { border-color: var(--primary); } }
+    
+    .fade-in { opacity: 0; transform: translateY(30px); animation: fadeInUp 0.8s ease forwards; }
+    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+    
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    
+    .btn-animate { position: relative; overflow: hidden; }
+    .btn-animate::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s; }
+    .btn-animate:hover::before { left: 100%; }
+    
+    .image-float { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+    
+    .counter { font-weight: 700; color: var(--primary); }
+    
+    #carousel { will-change: transform; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+    
+    .scroll-reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+    .scroll-reveal.revealed { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+  <!-- Professional Navbar -->
+  <nav class="bg-white/95 backdrop-blur-md shadow-lg fixed w-full top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 gradient-primary rounded-lg flex items-center justify-center">
+            <i class="fas fa-code text-white text-lg"></i>
+          </div>
+          <span class="font-bold text-xl text-gray-900">Livecoded</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Home</a>
+          <a href="about.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">About</a>
+          <a href="courses.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Courses</a>
+          <a href="contact.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contact</a>
+          <a href="careers.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Careers</a>
+          <button class="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 font-medium transition-all" onclick="openModal('loginModal')">
+            <i class="fas fa-sign-in-alt mr-2"></i>Log in
+          </button>
+          <button class="px-6 py-2 rounded-lg gradient-primary text-white hover:shadow-lg font-medium btn-animate transition-all" onclick="openModal('signupModal')">
+            <i class="fas fa-user-plus mr-2"></i>Sign up
+          </button>
+        </div>
+        <div class="md:hidden">
+          <button id="mobileMenuButton" class="p-2 rounded-lg hover:bg-gray-100 focus:outline-none transition-colors">
+            <svg class="h-6 w-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 bg-white border-t border-gray-200">
+      <a href="index.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">Home</a>
+      <a href="about.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">About</a>
+      <a href="courses.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">Courses</a>
+      <a href="contact.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+      <a href="careers.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">Careers</a>
+      <button class="w-full text-left py-3 text-gray-700 hover:text-blue-600 font-medium" onclick="openModal('loginModal')">
+        <i class="fas fa-sign-in-alt mr-2"></i>Log in
+      </button>
+      <button class="w-full text-left py-3 text-gray-700 hover:text-blue-600 font-medium" onclick="openModal('signupModal')">
+        <i class="fas fa-user-plus mr-2"></i>Sign up
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Typing Animation -->
+  <section class="pt-20 pb-16 gradient-primary text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-black/10"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="fade-in">
+          <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+            Master <span class="typing">Coding Skills</span>
+          </h1>
+          <p class="text-xl mb-8 text-blue-100 leading-relaxed">
+            Join thousands of students learning to code through live sessions, real projects, and expert mentorship. 
+            Transform your career with hands-on coding education.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button class="px-8 py-4 bg-white text-blue-600 rounded-lg font-semibold hover:shadow-xl transition-all btn-animate">
+              <i class="fas fa-play mr-2"></i>Start Learning Free
+            </button>
+            <button class="px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-all">
+              <i class="fas fa-video mr-2"></i>Watch Demo
+            </button>
+          </div>
+        </div>
+        <div class="fade-in">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop" 
+                 alt="Coding" class="rounded-2xl shadow-2xl image-float">
+            <div class="absolute -top-4 -right-4 bg-white rounded-full p-4 shadow-lg">
+              <i class="fas fa-code text-2xl text-blue-600"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="fade-in">
+          <div class="counter text-4xl font-bold text-blue-600 mb-2">10,000+</div>
+          <p class="text-gray-600">Students Trained</p>
+        </div>
+        <div class="fade-in">
+          <div class="counter text-4xl font-bold text-purple-600 mb-2">500+</div>
+          <p class="text-gray-600">Live Sessions</p>
+        </div>
+        <div class="fade-in">
+          <div class="counter text-4xl font-bold text-green-600 mb-2">95%</div>
+          <p class="text-gray-600">Success Rate</p>
+        </div>
+        <div class="fade-in">
+          <div class="counter text-4xl font-bold text-orange-600 mb-2">50+</div>
+          <p class="text-gray-600">Expert Mentors</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Why Choose Livecoded?</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          We provide the most comprehensive and effective coding education platform with industry-leading features.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card-hover p-8 bg-white rounded-2xl shadow-lg border border-gray-100">
+          <div class="w-16 h-16 gradient-primary rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-video text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Live Interactive Sessions</h3>
+          <p class="text-gray-600 mb-6">Learn from industry experts in real-time with interactive coding sessions and Q&A.</p>
+          <ul class="space-y-2 text-gray-600">
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Real-time coding</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Instant feedback</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Recorded sessions</li>
+          </ul>
+        </div>
+        <div class="card-hover p-8 bg-white rounded-2xl shadow-lg border border-gray-100">
+          <div class="w-16 h-16 gradient-secondary rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-project-diagram text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Real-World Projects</h3>
+          <p class="text-gray-600 mb-6">Build portfolio-ready projects that showcase your skills to potential employers.</p>
+          <ul class="space-y-2 text-gray-600">
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Portfolio projects</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>GitHub integration</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Code reviews</li>
+          </ul>
+        </div>
+        <div class="card-hover p-8 bg-white rounded-2xl shadow-lg border border-gray-100">
+          <div class="w-16 h-16 gradient-success rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-users text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Expert Mentorship</h3>
+          <p class="text-gray-600 mb-6">Get personalized guidance from experienced developers and industry professionals.</p>
+          <ul class="space-y-2 text-gray-600">
+            <li><i class="fas fa-check text-green-500 mr-2"></i>1-on-1 mentoring</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Career guidance</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Interview prep</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Courses -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Popular Courses</h2>
+        <p class="text-xl text-gray-600">Choose from our most popular coding courses designed by industry experts.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=250&fit=crop" alt="Web Development" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-medium">Beginner</span>
+              <span class="text-gray-500">12 weeks</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Full-Stack Web Development</h3>
+            <p class="text-gray-600 mb-4">Master HTML, CSS, JavaScript, React, Node.js, and databases to build complete web applications.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-blue-600">₹15,999</span>
+              <button class="px-6 py-2 gradient-primary text-white rounded-lg hover:shadow-lg transition-all">
+                Enroll Now
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&h=250&fit=crop" alt="Python" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-medium">Beginner</span>
+              <span class="text-gray-500">8 weeks</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Python Programming</h3>
+            <p class="text-gray-600 mb-4">Learn Python from basics to advanced concepts including data structures, algorithms, and frameworks.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-blue-600">₹12,999</span>
+              <button class="px-6 py-2 gradient-primary text-white rounded-lg hover:shadow-lg transition-all">
+                Enroll Now
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" alt="Data Science" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm font-medium">Intermediate</span>
+              <span class="text-gray-500">10 weeks</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Data Science & ML</h3>
+            <p class="text-gray-600 mb-4">Dive into data analysis, machine learning, and AI with Python, Pandas, and TensorFlow.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-2xl font-bold text-blue-600">₹18,999</span>
+              <button class="px-6 py-2 gradient-primary text-white rounded-lg hover:shadow-lg transition-all">
+                Enroll Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">What Our Students Say</h2>
+        <p class="text-xl text-gray-600">Hear from our successful graduates who transformed their careers.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+          <div class="flex items-center mb-6">
+            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face" alt="Student" class="w-16 h-16 rounded-full">
+            <div class="ml-4">
+              <h4 class="font-bold text-lg">Sarah Johnson</h4>
+              <p class="text-gray-600">Software Engineer at Google</p>
+            </div>
+          </div>
+          <p class="text-gray-600 italic">"Livecoded helped me transition from marketing to tech. The live sessions and mentorship were game-changers. I landed my dream job at Google!"</p>
+          <div class="flex text-yellow-400 mt-4">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+          <div class="flex items-center mb-6">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Student" class="w-16 h-16 rounded-full">
+            <div class="ml-4">
+              <h4 class="font-bold text-lg">Michael Chen</h4>
+              <p class="text-gray-600">Full-Stack Developer at Microsoft</p>
+            </div>
+          </div>
+          <p class="text-gray-600 italic">"The project-based learning approach was perfect. I built 5 portfolio projects and got multiple job offers within 3 months of graduation."</p>
+          <div class="flex text-yellow-400 mt-4">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+          <div class="flex items-center mb-6">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Student" class="w-16 h-16 rounded-full">
+            <div class="ml-4">
+              <h4 class="font-bold text-lg">Emily Rodriguez</h4>
+              <p class="text-gray-600">Data Scientist at Amazon</p>
+            </div>
+          </div>
+          <p class="text-gray-600 italic">"The mentorship program was incredible. My mentor helped me understand complex ML concepts and guided me through the job search process."</p>
+          <div class="flex text-yellow-400 mt-4">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 gradient-primary text-white">
+    <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold mb-6">Ready to Start Your Coding Journey?</h2>
+      <p class="text-xl mb-8 text-blue-100">Join thousands of students who have transformed their careers with Livecoded.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button class="px-8 py-4 bg-white text-blue-600 rounded-lg font-semibold hover:shadow-xl transition-all btn-animate">
+          <i class="fas fa-rocket mr-2"></i>Start Learning Today
+        </button>
+        <button class="px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-all">
+          <i class="fas fa-phone mr-2"></i>Talk to Advisor
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 gradient-primary rounded-lg flex items-center justify-center">
+              <i class="fas fa-code text-white text-lg"></i>
+            </div>
+            <span class="font-bold text-xl">Livecoded</span>
+          </div>
+          <p class="text-gray-400 mb-4">Empowering the next generation of developers through live coding education.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-twitter text-xl"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-github text-xl"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-youtube text-xl"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Courses</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Web Development</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Python Programming</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Data Science</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Mobile Development</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Company</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="careers.html" class="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+            <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Support</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+        <p>&copy; 2025 Livecoded. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-8 rounded-2xl w-11/12 max-w-md shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold">Welcome Back</h2>
+        <button class="text-gray-500 hover:text-gray-700" onclick="closeModal('loginModal')">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      <form>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+          <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your email">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+          <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your password">
+        </div>
+        <button type="submit" class="w-full py-3 gradient-primary text-white rounded-lg font-semibold hover:shadow-lg transition-all">
+          Sign In
+        </button>
+      </form>
+      <p class="text-center mt-4 text-gray-600">
+        Don't have an account? <button class="text-blue-600 hover:underline" onclick="openModal('signupModal'); closeModal('loginModal')">Sign up</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signupModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-8 rounded-2xl w-11/12 max-w-md shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold">Create Account</h2>
+        <button class="text-gray-500 hover:text-gray-700" onclick="closeModal('signupModal')">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      <form>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+          <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your full name">
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+          <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your email">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+          <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Create a password">
+        </div>
+        <button type="submit" class="w-full py-3 gradient-primary text-white rounded-lg font-semibold hover:shadow-lg transition-all">
+          Create Account
+        </button>
+      </form>
+      <p class="text-center mt-4 text-gray-600">
+        Already have an account? <button class="text-blue-600 hover:underline" onclick="openModal('loginModal'); closeModal('signupModal')">Sign in</button>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Modal functions
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // Scroll reveal animation
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.scroll-reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Counter animation
+    function animateCounter(element, target) {
+      let current = 0;
+      const increment = target / 100;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        element.textContent = Math.floor(current).toLocaleString() + '+';
+      }, 20);
+    }
+
+    // Animate counters when they come into view
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counters = entry.target.querySelectorAll('.counter');
+          counters.forEach(counter => {
+            const target = parseInt(counter.textContent.replace(/[^\d]/g, ''));
+            animateCounter(counter, target);
+          });
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    });
+    document.querySelectorAll('.fade-in').forEach(el => {
+      counterObserver.observe(el);
+    });
+  </script>
+</body>
+</html>

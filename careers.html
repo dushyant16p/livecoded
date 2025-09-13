@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Careers - Livecoded</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .gradient-primary { background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%); }
+    .gradient-secondary { background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%); }
+    .gradient-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    .fade-in { opacity: 0; transform: translateY(30px); animation: fadeInUp 0.8s ease forwards; }
+    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+  <!-- Navbar -->
+  <nav class="bg-white/95 backdrop-blur-md shadow-lg fixed w-full top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 gradient-primary rounded-lg flex items-center justify-center">
+            <i class="fas fa-code text-white text-lg"></i>
+          </div>
+          <span class="font-bold text-xl text-gray-900">Livecoded</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Home</a>
+          <a href="about.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">About</a>
+          <a href="courses.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Courses</a>
+          <a href="contact.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contact</a>
+          <a href="careers.html" class="text-blue-600 font-medium">Careers</a>
+          <button class="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 font-medium transition-all" onclick="openModal('loginModal')">
+            <i class="fas fa-sign-in-alt mr-2"></i>Log in
+          </button>
+          <button class="px-6 py-2 rounded-lg gradient-primary text-white hover:shadow-lg font-medium transition-all" onclick="openModal('signupModal')">
+            <i class="fas fa-user-plus mr-2"></i>Sign up
+          </button>
+        </div>
+        <div class="md:hidden">
+          <button id="mobileMenuButton" class="p-2 rounded-lg hover:bg-gray-100 focus:outline-none transition-colors">
+            <svg class="h-6 w-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 bg-white border-t border-gray-200">
+      <a href="index.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">Home</a>
+      <a href="about.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">About</a>
+      <a href="courses.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">Courses</a>
+      <a href="contact.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+      <a href="careers.html" class="block py-3 border-b border-gray-100 text-blue-600 font-medium">Careers</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-20 pb-16 gradient-primary text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-5xl font-bold mb-6 fade-in">Join Our Team</h1>
+      <p class="text-xl text-blue-100 leading-relaxed fade-in">
+        Help us build the future of coding education. We're looking for passionate individuals 
+        who want to make a difference in students' lives.
+      </p>
+    </div>
+  </section>
+
+  <!-- Why Work With Us -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Why Work at Livecoded?</h2>
+        <p class="text-xl text-gray-600">Join a team that's passionate about education and technology</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center fade-in">
+          <div class="w-20 h-20 gradient-primary rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-heart text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Mission-Driven</h3>
+          <p class="text-gray-600">Work on something meaningful that impacts thousands of students' lives and careers.</p>
+        </div>
+        <div class="text-center fade-in">
+          <div class="w-20 h-20 gradient-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-rocket text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Growth Opportunities</h3>
+          <p class="text-gray-600">Fast-growing company with plenty of room for career advancement and skill development.</p>
+        </div>
+        <div class="text-center fade-in">
+          <div class="w-20 h-20 gradient-success rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-users text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Great Culture</h3>
+          <p class="text-gray-600">Collaborative, inclusive environment with flexible work arrangements and team events.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Positions -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Open Positions</h2>
+        <p class="text-xl text-gray-600">Find your perfect role and join our growing team</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-bold mb-2">Senior Full-Stack Developer</h3>
+              <p class="text-blue-600 font-semibold mb-2">Full-time • Remote</p>
+              <p class="text-gray-600">Lead development of our learning platform and mentor junior developers.</p>
+            </div>
+            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-medium">Urgent</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">React</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Node.js</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">TypeScript</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">AWS</span>
+          </div>
+          <button onclick="openForm('Senior Full-Stack Developer')" class="px-6 py-3 gradient-primary text-white rounded-lg hover:shadow-lg transition-all">
+            Apply Now
+          </button>
+        </div>
+
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-bold mb-2">Coding Instructor</h3>
+              <p class="text-blue-600 font-semibold mb-2">Part-time • Remote</p>
+              <p class="text-gray-600">Teach live coding sessions and help students build real-world projects.</p>
+            </div>
+            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-medium">Popular</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Python</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">JavaScript</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Teaching</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Mentoring</span>
+          </div>
+          <button onclick="openForm('Coding Instructor')" class="px-6 py-3 gradient-primary text-white rounded-lg hover:shadow-lg transition-all">
+            Apply Now
+          </button>
+        </div>
+
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-bold mb-2">Product Manager</h3>
+              <p class="text-blue-600 font-semibold mb-2">Full-time • Hybrid</p>
+              <p class="text-gray-600">Drive product strategy and work with engineering teams to deliver great user experiences.</p>
+            </div>
+            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm font-medium">New</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Product Strategy</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Analytics</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">User Research</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Agile</span>
+          </div>
+          <button onclick="openForm('Product Manager')" class="px-6 py-3 gradient-primary text-white rounded-lg hover:shadow-lg transition-all">
+            Apply Now
+          </button>
+        </div>
+
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-bold mb-2">Marketing Specialist</h3>
+              <p class="text-blue-600 font-semibold mb-2">Full-time • Remote</p>
+              <p class="text-gray-600">Create compelling content and campaigns to reach aspiring developers worldwide.</p>
+            </div>
+            <span class="px-3 py-1 bg-orange-100 text-orange-600 rounded-full text-sm font-medium">Hot</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Content Marketing</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Social Media</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">SEO</span>
+            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Analytics</span>
+          </div>
+          <button onclick="openForm('Marketing Specialist')" class="px-6 py-3 gradient-primary text-white rounded-lg hover:shadow-lg transition-all">
+            Apply Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internship Program -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Internship Program</h2>
+        <p class="text-xl text-gray-600">Gain real-world experience while contributing to our mission</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg text-center">
+          <div class="w-16 h-16 gradient-primary rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-laptop-code text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Web Development Intern</h3>
+          <p class="text-gray-600 mb-6">Work on our learning platform using modern technologies like React and Node.js.</p>
+          <ul class="text-left text-gray-600 mb-6 space-y-2">
+            <li><i class="fas fa-check text-green-500 mr-2"></i>3-6 months duration</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Mentorship program</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Certificate of completion</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Potential full-time offer</li>
+          </ul>
+          <button onclick="openForm('Web Development Intern')" class="px-6 py-3 gradient-success text-white rounded-lg hover:shadow-lg transition-all">
+            Apply for Internship
+          </button>
+        </div>
+
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg text-center">
+          <div class="w-16 h-16 gradient-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-pen-fancy text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Content Writing Intern</h3>
+          <p class="text-gray-600 mb-6">Create educational content, blog posts, and course materials for our platform.</p>
+          <ul class="text-left text-gray-600 mb-6 space-y-2">
+            <li><i class="fas fa-check text-green-500 mr-2"></i>2-4 months duration</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Flexible schedule</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Portfolio building</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Remote work</li>
+          </ul>
+          <button onclick="openForm('Content Writing Intern')" class="px-6 py-3 gradient-success text-white rounded-lg hover:shadow-lg transition-all">
+            Apply for Internship
+          </button>
+        </div>
+
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-lg text-center">
+          <div class="w-16 h-16 gradient-success rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-chart-line text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Data Science Intern</h3>
+          <p class="text-gray-600 mb-6">Analyze student data and help improve our learning algorithms and recommendations.</p>
+          <ul class="text-left text-gray-600 mb-6 space-y-2">
+            <li><i class="fas fa-check text-green-500 mr-2"></i>4-6 months duration</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Real data projects</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>ML/AI experience</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Research opportunities</li>
+          </ul>
+          <button onclick="openForm('Data Science Intern')" class="px-6 py-3 gradient-success text-white rounded-lg hover:shadow-lg transition-all">
+            Apply for Internship
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Benefits & Perks</h2>
+        <p class="text-xl text-gray-600">We offer competitive benefits to support our team</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center fade-in">
+          <div class="w-16 h-16 gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-rupee-sign text-white text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Competitive Salary</h3>
+          <p class="text-gray-600">Above-market compensation with performance bonuses</p>
+        </div>
+        <div class="text-center fade-in">
+          <div class="w-16 h-16 gradient-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-home text-white text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Remote Work</h3>
+          <p class="text-gray-600">Flexible work arrangements and remote-first culture</p>
+        </div>
+        <div class="text-center fade-in">
+          <div class="w-16 h-16 gradient-success rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-graduation-cap text-white text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Learning Budget</h3>
+          <p class="text-gray-600">Annual budget for courses, conferences, and books</p>
+        </div>
+        <div class="text-center fade-in">
+          <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-heart text-white text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Health Insurance</h3>
+          <p class="text-gray-600">Comprehensive health coverage for you and family</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Modal -->
+  <div id="applyModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-8 rounded-2xl w-11/12 max-w-lg shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold">Apply for Position</h2>
+        <button onclick="closeForm()" class="text-gray-500 hover:text-gray-700">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      <form onsubmit="submitApplication(event)">
+        <input type="hidden" id="roleInput" />
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+          <input id="appName" type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your full name">
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+          <input id="appEmail" type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your email">
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+          <input id="appPhone" type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your phone number">
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Resume Link</label>
+          <input id="appResume" type="url" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Google Drive, Dropbox, or other URL">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Cover Letter</label>
+          <textarea id="appCover" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tell us why you're interested in this position..."></textarea>
+        </div>
+        <button type="submit" class="w-full py-4 gradient-primary text-white rounded-lg font-semibold hover:shadow-lg transition-all">
+          <i class="fas fa-paper-plane mr-2"></i>Submit Application
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <section class="py-20 gradient-primary text-white">
+    <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold mb-6">Don't See Your Role?</h2>
+      <p class="text-xl mb-8 text-blue-100">We're always looking for talented individuals. Send us your resume and we'll keep you in mind for future opportunities.</p>
+      <button onclick="openForm('General Application')" class="px-8 py-4 bg-white text-blue-600 rounded-lg font-semibold hover:shadow-xl transition-all">
+        <i class="fas fa-paper-plane mr-2"></i>Send Resume
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 gradient-primary rounded-lg flex items-center justify-center">
+              <i class="fas fa-code text-white text-lg"></i>
+            </div>
+            <span class="font-bold text-xl">Livecoded</span>
+          </div>
+          <p class="text-gray-400 mb-4">Empowering the next generation of developers through live coding education.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Courses</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Web Development</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Python Programming</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Data Science</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Mobile Development</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Company</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="careers.html" class="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+            <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Support</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+        <p>&copy; 2025 Livecoded. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileBtn = document.getElementById('mobileMenuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    
+    function openForm(role) {
+      document.getElementById('roleInput').value = role;
+      document.getElementById('applyModal').classList.remove('hidden');
+    }
+    function closeForm() {
+      document.getElementById('applyModal').classList.add('hidden');
+    }
+    
+    function submitApplication(e) {
+      e.preventDefault();
+      const role = document.getElementById('roleInput').value;
+      const name = document.getElementById('appName').value;
+      const email = document.getElementById('appEmail').value;
+      const phone = document.getElementById('appPhone').value;
+      const resume = document.getElementById('appResume').value;
+      const cover = document.getElementById('appCover').value;
+      
+      const whatsappUrl = `https://wa.me/919876543210?text=Job%20Application%20for%20${encodeURIComponent(role)}%0AName:%20${encodeURIComponent(name)}%0AEmail:%20${encodeURIComponent(email)}%0APhone:%20${encodeURIComponent(phone)}%0AResume:%20${encodeURIComponent(resume)}%0ACover%20Letter:%20${encodeURIComponent(cover)}`;
+      window.open(whatsappUrl, "_blank");
+      closeForm();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Us - Livecoded</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .gradient-primary { background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%); }
+    .gradient-secondary { background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%); }
+    .gradient-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    .fade-in { opacity: 0; transform: translateY(30px); animation: fadeInUp 0.8s ease forwards; }
+    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+  <!-- Navbar -->
+  <nav class="bg-white/95 backdrop-blur-md shadow-lg fixed w-full top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 gradient-primary rounded-lg flex items-center justify-center">
+            <i class="fas fa-code text-white text-lg"></i>
+          </div>
+          <span class="font-bold text-xl text-gray-900">Livecoded</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Home</a>
+          <a href="about.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">About</a>
+          <a href="courses.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Courses</a>
+          <a href="contact.html" class="text-blue-600 font-medium">Contact</a>
+          <a href="careers.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Careers</a>
+          <button class="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 font-medium transition-all" onclick="openModal('loginModal')">
+            <i class="fas fa-sign-in-alt mr-2"></i>Log in
+          </button>
+          <button class="px-6 py-2 rounded-lg gradient-primary text-white hover:shadow-lg font-medium transition-all" onclick="openModal('signupModal')">
+            <i class="fas fa-user-plus mr-2"></i>Sign up
+          </button>
+        </div>
+        <div class="md:hidden">
+          <button id="mobileMenuButton" class="p-2 rounded-lg hover:bg-gray-100 focus:outline-none transition-colors">
+            <svg class="h-6 w-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 bg-white border-t border-gray-200">
+      <a href="index.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">Home</a>
+      <a href="about.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">About</a>
+      <a href="courses.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">Courses</a>
+      <a href="contact.html" class="block py-3 border-b border-gray-100 text-blue-600 font-medium">Contact</a>
+      <a href="careers.html" class="block py-3 border-b border-gray-100 text-gray-700 hover:text-blue-600 font-medium">Careers</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-20 pb-16 gradient-success text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-5xl font-bold mb-6 fade-in">Get in Touch</h1>
+      <p class="text-xl text-green-100 leading-relaxed fade-in">
+        Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <!-- Contact Form -->
+        <div class="fade-in">
+          <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold mb-6">Send us a message</h2>
+            <form onsubmit="handleSubmit(event)">
+              <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                  <input type="text" id="firstName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Your first name">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                  <input type="text" id="lastName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Your last name">
+                </div>
+              </div>
+              <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="your.email@example.com">
+              </div>
+              <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                <select id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                  <option value="">Select a subject</option>
+                  <option value="general">General Inquiry</option>
+                  <option value="course">Course Information</option>
+                  <option value="support">Technical Support</option>
+                  <option value="partnership">Partnership</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                <textarea id="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Tell us how we can help you..."></textarea>
+              </div>
+              <button type="submit" class="w-full py-4 gradient-success text-white rounded-lg font-semibold hover:shadow-lg transition-all">
+                <i class="fas fa-paper-plane mr-2"></i>Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="fade-in">
+          <div class="space-y-8">
+            <div>
+              <h2 class="text-3xl font-bold mb-6">Contact Information</h2>
+              <p class="text-lg text-gray-600 mb-8">We're here to help! Reach out to us through any of these channels.</p>
+            </div>
+            
+            <div class="space-y-6">
+              <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-envelope text-white text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg mb-1">Email Us</h3>
+                  <p class="text-gray-600 mb-1">support@livecoded.com</p>
+                  <p class="text-gray-600">info@livecoded.com</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 gradient-secondary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-phone text-white text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg mb-1">Call Us</h3>
+                  <p class="text-gray-600 mb-1">+91 98765 43210</p>
+                  <p class="text-gray-600">+91 98765 43211</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 gradient-success rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-map-marker-alt text-white text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg mb-1">Visit Us</h3>
+                  <p class="text-gray-600 mb-1">123 Tech Street</p>
+                  <p class="text-gray-600">Bhilwara, Rajasthan 311001</p>
+                  <p class="text-gray-600">India</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i class="fab fa-whatsapp text-white text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg mb-1">WhatsApp</h3>
+                  <p class="text-gray-600 mb-1">+91 98765 43210</p>
+                  <a href="https://wa.me/919876543210" target="_blank" class="text-green-600 hover:text-green-700 font-medium">Chat with us</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="pt-8">
+              <h3 class="font-bold text-lg mb-4">Business Hours</h3>
+              <div class="space-y-2 text-gray-600">
+                <p><span class="font-medium">Monday - Friday:</span> 9:00 AM - 7:00 PM</p>
+                <p><span class="font-medium">Saturday:</span> 10:00 AM - 5:00 PM</p>
+                <p><span class="font-medium">Sunday:</span> Closed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold mb-4">Find Us</h2>
+        <p class="text-xl text-gray-600">Visit our office or explore the area</p>
+      </div>
+      <div class="rounded-2xl overflow-hidden shadow-lg">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215573123456!2d-74.005941!3d40.712776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQyJzQ2LjAiTiA3NMKwMDAnMjEuNCJX!5e0!3m2!1sen!2sus!4v1234567890" 
+                width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+        <p class="text-xl text-gray-600">Quick answers to common questions</p>
+      </div>
+      <div class="space-y-6">
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+          <h3 class="font-bold text-lg mb-2">How do I enroll in a course?</h3>
+          <p class="text-gray-600">Simply browse our courses, select the one you're interested in, and click "Enroll Now". You'll be guided through the registration process.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+          <h3 class="font-bold text-lg mb-2">Are the courses live or pre-recorded?</h3>
+          <p class="text-gray-600">Our courses feature live interactive sessions with industry experts. All sessions are also recorded for later review.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+          <h3 class="font-bold text-lg mb-2">What if I miss a live session?</h3>
+          <p class="text-gray-600">No worries! All live sessions are recorded and available for replay. You can also access additional resources and materials.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+          <h3 class="font-bold text-lg mb-2">Do you offer refunds?</h3>
+          <p class="text-gray-600">Yes, we offer a 30-day money-back guarantee if you're not satisfied with your course experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 gradient-primary text-white">
+    <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold mb-6">Still Have Questions?</h2>
+      <p class="text-xl mb-8 text-blue-100">Our support team is here to help you succeed in your coding journey.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button class="px-8 py-4 bg-white text-blue-600 rounded-lg font-semibold hover:shadow-xl transition-all">
+          <i class="fas fa-phone mr-2"></i>Call Us Now
+        </button>
+        <button class="px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-all">
+          <i class="fab fa-whatsapp mr-2"></i>WhatsApp Chat
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 gradient-primary rounded-lg flex items-center justify-center">
+              <i class="fas fa-code text-white text-lg"></i>
+            </div>
+            <span class="font-bold text-xl">Livecoded</span>
+          </div>
+          <p class="text-gray-400 mb-4">Empowering the next generation of developers through live coding education.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Courses</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Web Development</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Python Programming</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Data Science</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Mobile Development</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Company</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="careers.html" class="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+            <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Support</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+        <p>&copy; 2025 Livecoded. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileBtn = document.getElementById('mobileMenuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    
+    function handleSubmit(e) {
+      e.preventDefault();
+      const firstName = document.getElementById('firstName').value;
+      const lastName = document.getElementById('lastName').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+      
+      const whatsappUrl = `https://wa.me/919876543210?text=Contact%20Form%20Submission%0AName:%20${firstName}%20${lastName}%0AEmail:%20${email}%0ASubject:%20${subject}%0AMessage:%20${message}`;
+      window.open(whatsappUrl, "_blank");
+    }
+  </script>
+</body>
+</html>
